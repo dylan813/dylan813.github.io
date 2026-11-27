@@ -135,13 +135,6 @@ body {
     position: relative;
 }
 
-.hero-subtitle {
-    font-size: 1.5rem;
-    color: #64748b;
-    margin-bottom: 1.5rem;
-    font-weight: 500;
-}
-
 .hero-description {
     font-size: 1.1rem;
     color: #64748b;
@@ -180,41 +173,9 @@ body {
     box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
 }
 
-.btn-secondary {
-    background: transparent;
-    color: #2563eb;
-    border: 2px solid #2563eb;
-}
-
-.btn-secondary:hover {
-    background: #2563eb;
-    color: white;
-    transform: translateY(-2px);
-    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.2);
-}
-
-.btn-large {
-    padding: 16px 32px;
-    font-size: 1.1rem;
-}
-
 .hero-image {
     display: flex;
     justify-content: center;
-}
-
-.image-placeholder {
-    width: 300px;
-    height: 300px;
-    background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 600;
-    color: #64748b;
-    font-size: 1.1rem;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
 }
 
 .profile-photo {
@@ -296,18 +257,6 @@ section {
     display: block;
 }
 
-.project-image .image-placeholder {
-    width: 100%;
-    height: 200px;
-    background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 600;
-    color: #64748b;
-    border-radius: 0;
-}
-
 .project-content {
     padding: 1.5rem;
 }
@@ -342,198 +291,6 @@ section {
     flex-wrap: wrap;
     gap: 0.5rem;
     margin-bottom: 1rem;
-}
-
-.tag {
-    background: #e0f2fe;
-    color: #0369a1;
-    padding: 4px 12px;
-    border-radius: 20px;
-    font-size: 0.85rem;
-    font-weight: 500;
-}
-
-.project-links {
-    display: flex;
-    gap: 1rem;
-}
-
-.project-link {
-    color: #2563eb;
-    text-decoration: none;
-    font-weight: 500;
-    transition: color 0.3s ease;
-}
-
-.project-link:hover {
-    color: #1d4ed8;
-}
-
-/* Experience Section */
-.experience-section {
-    margin-top: 4rem;
-}
-
-.subsection-title {
-    font-size: 2rem;
-    font-weight: 600;
-    margin-bottom: 2rem;
-    color: #1e293b;
-}
-
-.experience-timeline {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-}
-
-.experience-item {
-    display: grid;
-    grid-template-columns: 200px 1fr;
-    gap: 2rem;
-    padding: 1.5rem;
-    background: white;
-    border-radius: 12px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-}
-
-.experience-date {
-    font-weight: 600;
-    color: #2563eb;
-    font-size: 0.95rem;
-}
-
-.experience-title {
-    font-size: 1.2rem;
-    font-weight: 600;
-    margin-bottom: 0.5rem;
-    color: #1e293b;
-}
-
-.experience-company {
-    color: #64748b;
-    font-weight: 500;
-    margin-bottom: 0.5rem;
-}
-
-.experience-description {
-    color: #64748b;
-    line-height: 1.6;
-}
-
-/* Resume Section */
-.resume {
-    background: white;
-}
-
-.resume-actions {
-    display: flex;
-    justify-content: center;
-    gap: 1rem;
-    margin-bottom: 3rem;
-    flex-wrap: wrap;
-}
-
-.resume-preview {
-    max-width: 800px;
-    margin: 0 auto;
-}
-
-.resume-section {
-    margin-bottom: 3rem;
-}
-
-.resume-section-title {
-    font-size: 1.5rem;
-    font-weight: 600;
-    margin-bottom: 1.5rem;
-    color: #1e293b;
-    border-bottom: 2px solid #e2e8f0;
-    padding-bottom: 0.5rem;
-}
-
-.skills-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 1.5rem;
-}
-
-.skill-category h4 {
-    font-size: 1.1rem;
-    font-weight: 600;
-    margin-bottom: 0.5rem;
-    color: #1e293b;
-}
-
-.skill-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-}
-
-.skill-tag {
-    background: #f1f5f9;
-    color: #475569;
-    padding: 6px 12px;
-    border-radius: 6px;
-    font-size: 0.9rem;
-    font-weight: 500;
-}
-
-.education-item {
-    background: #f8fafc;
-    padding: 1.5rem;
-    border-radius: 8px;
-    margin-bottom: 1rem;
-}
-
-.education-item h4 {
-    font-size: 1.2rem;
-    font-weight: 600;
-    margin-bottom: 0.5rem;
-    color: #1e293b;
-}
-
-.education-school {
-    color: #2563eb;
-    font-weight: 500;
-    margin-bottom: 0.25rem;
-}
-
-.education-date {
-    color: #64748b;
-    font-size: 0.9rem;
-    margin-bottom: 0.5rem;
-}
-
-.education-details {
-    color: #64748b;
-    line-height: 1.6;
-}
-
-.certifications-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 1rem;
-}
-
-.certification-item {
-    background: #f8fafc;
-    padding: 1rem;
-    border-radius: 8px;
-}
-
-.certification-item h4 {
-    font-size: 1rem;
-    font-weight: 600;
-    margin-bottom: 0.25rem;
-    color: #1e293b;
-}
-
-.certification-item p {
-    color: #64748b;
-    font-size: 0.9rem;
-    margin-bottom: 0.25rem;
 }
 
 /* Footer */
@@ -613,11 +370,6 @@ section {
         font-size: 2.5rem;
     }
 
-    .hero-subtitle {
-        font-size: 1.2rem;
-    }
-
-    .image-placeholder,
     .profile-photo {
         width: 250px;
         height: 250px;
@@ -631,19 +383,6 @@ section {
         grid-template-columns: 1fr;
     }
 
-    .experience-item {
-        grid-template-columns: 1fr;
-        gap: 1rem;
-    }
-
-    .skills-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .certifications-grid {
-        grid-template-columns: 1fr;
-    }
-
     .footer-content {
         flex-direction: column;
         text-align: center;
@@ -651,11 +390,6 @@ section {
 
     .hero-buttons {
         justify-content: center;
-    }
-
-    .resume-actions {
-        flex-direction: column;
-        align-items: center;
     }
 }
 
@@ -668,18 +402,9 @@ section {
         font-size: 2rem;
     }
 
-    .hero-subtitle {
-        font-size: 1.1rem;
-    }
-
     .btn {
         padding: 10px 20px;
         font-size: 0.9rem;
-    }
-
-    .btn-large {
-        padding: 14px 28px;
-        font-size: 1rem;
     }
 
     section {
@@ -711,10 +436,6 @@ section {
     animation-delay: 0.1s;
 }
 
-.hero-subtitle {
-    animation-delay: 0.2s;
-}
-
 .hero-description {
     animation-delay: 0.3s;
 }
@@ -725,17 +446,13 @@ section {
 
 /* Scroll animations */
 @media (prefers-reduced-motion: no-preference) {
-    .project-card,
-    .experience-item,
-    .resume-section {
+    .project-card {
         opacity: 0;
         transform: translateY(20px);
         transition: all 0.6s ease;
     }
 
-    .project-card.visible,
-    .experience-item.visible,
-    .resume-section.visible {
+    .project-card.visible {
         opacity: 1;
         transform: translateY(0);
     }

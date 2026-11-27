@@ -13,6 +13,14 @@ document.querySelectorAll('.nav-link').forEach(n => n.addEventListener('click', 
     navMenu.classList.remove('active');
 }));
 
+// Close mobile menu on Escape
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        hamburger.classList.remove('active');
+        navMenu.classList.remove('active');
+    }
+});
+
 // Smooth scrolling for navigation links
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
@@ -31,138 +39,36 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     });
 });
 
-// Navbar background on scroll
-window.addEventListener('scroll', () => {
-    const navbar = document.querySelector('.navbar');
-    if (window.scrollY > 50) {
-        navbar.style.background = 'rgba(255, 255, 255, 0.98)';
-        navbar.style.borderBottom = '1px solid rgba(0, 0, 0, 0.15)';
-    } else {
-        navbar.style.background = 'rgba(255, 255, 255, 0.95)';
-        navbar.style.borderBottom = '1px solid rgba(0, 0, 0, 0.1)';
-    }
-});
-
-// Active navigation link highlighting
-window.addEventListener('scroll', () => {
-    let current = '';
-    const sections = document.querySelectorAll('section');
-    
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
-        if (scrollY >= (sectionTop - 200)) {
-            current = section.getAttribute('id');
-        }
-    });
-
-    document.querySelectorAll('.nav-link').forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === `#${current}`) {
-            link.classList.add('active');
-        }
+// Dim external links briefly after click
+document.querySelectorAll('a[href^="http"]').forEach(link => {
+    link.addEventListener('click', function () {
+        this.style.opacity = '0.7';
+        setTimeout(() => {
+            this.style.opacity = '1';
+        }, 1000);
     });
 });
 
-// Intersection Observer for scroll animations
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-};
-
-const observer = new IntersectionObserver((entries) => {
+// Reveal project cards as they scroll into view
+const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
             entry.target.classList.add('visible');
         }
     });
-}, observerOptions);
-
-// Observe elements for animation
-document.addEventListener('DOMContentLoaded', () => {
-    const animatedElements = document.querySelectorAll('.project-card, .experience-item, .resume-section');
-    animatedElements.forEach(el => observer.observe(el));
+}, {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
 });
 
-// Typing effect for hero title (optional enhancement)
-function typeWriter(element, text, speed = 100) {
-    let i = 0;
-    element.innerHTML = '';
-    
-    function type() {
-        if (i < text.length) {
-            element.innerHTML += text.charAt(i);
-            i++;
-            setTimeout(type, speed);
-        }
-    }
-    type();
-}
+document.querySelectorAll('.project-card').forEach(card => revealObserver.observe(card));
 
-// Initialize typing effect on load (uncomment to enable)
-// document.addEventListener('DOMContentLoaded', () => {
-//     const heroTitle = document.querySelector('.hero-title');
-//     if (heroTitle) {
-//         const originalText = heroTitle.textContent;
-//         typeWriter(heroTitle, originalText, 100);
-//     }
-// });
-
-// Parallax effect for hero section
-window.addEventListener('scroll', () => {
-    const scrolled = window.pageYOffset;
-    const parallaxElements = document.querySelectorAll('.hero-image');
-    const windowHeight = window.innerHeight;
-    
-    parallaxElements.forEach(element => {
-        const speed = 0.5;
-        // Calculate max movement as a ratio of window height (e.g., 20% of viewport)
-        const maxMovement = windowHeight * 0.2;
-        // Apply parallax but limit to max movement
-        const movement = Math.min(scrolled * speed, maxMovement);
-        element.style.transform = `translateY(${movement}px)`;
-    });
-});
-
-// Form validation (if you add contact forms later)
-function validateEmail(email) {
-    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return re.test(email);
-}
-
-// Smooth reveal animations on scroll
-function revealOnScroll() {
-    const reveals = document.querySelectorAll('.project-card, .experience-item, .resume-section');
-    
-    reveals.forEach(element => {
-        const windowHeight = window.innerHeight;
-        const elementTop = element.getBoundingClientRect().top;
-        const elementVisible = 150;
-        
-        if (elementTop < windowHeight - elementVisible) {
-            element.classList.add('visible');
-        }
-    });
-}
-
-window.addEventListener('scroll', revealOnScroll);
-
-// Initialize on page load
-document.addEventListener('DOMContentLoaded', () => {
-    revealOnScroll();
-    
-    // Add loading class removal for initial animations
-    setTimeout(() => {
-        document.body.classList.add('loaded');
-    }, 100);
-});
-
-// Back to top button functionality
+// Back to top button
 function createBackToTopButton() {
-    const backToTopButton = document.createElement('button');
-    backToTopButton.innerHTML = '↑';
-    backToTopButton.className = 'back-to-top';
-    backToTopButton.style.cssText = `
+    const button = document.createElement('button');
+    button.innerHTML = '↑';
+    button.className = 'back-to-top';
+    button.style.cssText = `
         position: fixed;
         bottom: 20px;
         right: 20px;
@@ -179,83 +85,52 @@ function createBackToTopButton() {
         transition: all 0.3s ease;
         box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
     `;
-    
-    document.body.appendChild(backToTopButton);
-    
-    // Show/hide button based on scroll position
-    window.addEventListener('scroll', () => {
-        const scrollPosition = window.pageYOffset;
-        const windowHeight = window.innerHeight;
-        const documentHeight = document.documentElement.scrollHeight;
-        const distanceFromBottom = documentHeight - (scrollPosition + windowHeight);
-        
-        // Show button if scrolled more than 300px AND not near the bottom (within 250px of footer)
-        if (scrollPosition > 300 && distanceFromBottom > 100) {
-            backToTopButton.style.display = 'block';
-        } else {
-            backToTopButton.style.display = 'none';
-        }
-    });
-    
-    // Scroll to top when clicked
-    backToTopButton.addEventListener('click', () => {
+
+    document.body.appendChild(button);
+
+    button.addEventListener('click', () => {
         window.scrollTo({
             top: 0,
             behavior: 'smooth'
         });
     });
-    
-    // Hover effects
-    backToTopButton.addEventListener('mouseenter', () => {
-        backToTopButton.style.transform = 'scale(1.1)';
-        backToTopButton.style.background = '#1d4ed8';
+
+    button.addEventListener('mouseenter', () => {
+        button.style.transform = 'scale(1.1)';
+        button.style.background = '#1d4ed8';
     });
-    
-    backToTopButton.addEventListener('mouseleave', () => {
-        backToTopButton.style.transform = 'scale(1)';
-        backToTopButton.style.background = '#2563eb';
+
+    button.addEventListener('mouseleave', () => {
+        button.style.transform = 'scale(1)';
+        button.style.background = '#2563eb';
     });
+
+    return button;
 }
 
-// Initialize back to top button
-document.addEventListener('DOMContentLoaded', createBackToTopButton);
+const backToTopButton = createBackToTopButton();
 
-// Add loading states for external links
-document.querySelectorAll('a[href^="http"]').forEach(link => {
-    link.addEventListener('click', function(e) {
-        // Add loading state if needed
-        this.style.opacity = '0.7';
-        setTimeout(() => {
-            this.style.opacity = '1';
-        }, 1000);
-    });
-});
+// Scroll effects: navbar background, hero parallax, back-to-top visibility
+const navbar = document.querySelector('.navbar');
+const heroImage = document.querySelector('.hero-image');
 
-// Keyboard navigation support
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-        // Close mobile menu if open
-        hamburger.classList.remove('active');
-        navMenu.classList.remove('active');
+window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY;
+    const windowHeight = window.innerHeight;
+
+    if (scrolled > 50) {
+        navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+        navbar.style.borderBottom = '1px solid rgba(0, 0, 0, 0.15)';
+    } else {
+        navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+        navbar.style.borderBottom = '1px solid rgba(0, 0, 0, 0.1)';
     }
+
+    // Parallax at half scroll speed, capped at 20% of viewport height
+    const movement = Math.min(scrolled * 0.5, windowHeight * 0.2);
+    heroImage.style.transform = `translateY(${movement}px)`;
+
+    // Show past 300px, hide within 100px of page bottom (footer)
+    const distanceFromBottom = document.documentElement.scrollHeight - (scrolled + windowHeight);
+    backToTopButton.style.display = (scrolled > 300 && distanceFromBottom > 100) ? 'block' : 'none';
 });
-
-// Performance optimization: Debounce scroll events
-function debounce(func, wait) {
-    let timeout;
-    return function executedFunction(...args) {
-        const later = () => {
-            clearTimeout(timeout);
-            func(...args);
-        };
-        clearTimeout(timeout);
-        timeout = setTimeout(later, wait);
-    };
-}
-
-// Apply debouncing to scroll events
-const debouncedScrollHandler = debounce(() => {
-    revealOnScroll();
-}, 10);
-
-window.addEventListener('scroll', debouncedScrollHandler);
