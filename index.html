@@ -2,233 +2,45 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dylan Leong - Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dylan Leong</title>
     <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="#home" class="nav-logo">Dylan Leong</a>
-            <ul class="nav-menu">
-                <li class="nav-item">
-                    <a href="#about" class="nav-link">About</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#projects" class="nav-link">Projects</a>
-                </li>
-            </ul>
-            <div class="hamburger">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </div>
-        </div>
-    </nav>
 
-    <!-- Hero/Introduction Section -->
-    <section id="about" class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <h1 class="hero-title">Hello, I'm <span class="highlight">Dylan Leong</span></h1>
-                <p class="hero-description">
-                    I am a Master's student studying Mechanical Engineering - Research at Carnegie Mellon University, where I'm passionate about advancing the intersection of robotics and machine learning for autonomous systems. My work focuses on developing intelligent robotic systems that can operate reliably in complex, real-world environments.
-                </p>
-                <p class="hero-description">
-                    Through my research and projects, I explore how machine learning algorithms can enhance robotic perception, decision-making, and control. I'm particularly interested in reinforcement learning and perception techniques that enable robots to navigate and interact with their surroundings autonomously.
-                </p>
-                <div class="hero-buttons">
-                    <a href="#projects" class="btn btn-primary">View My Work</a>
-                </div>
-            </div>
-            <div class="hero-image">
-                <img src="media/profile.jpg" alt="Dylan Leong" class="profile-photo">
-            </div>
-        </div>
-    </section>
+<header class="visually-hidden">
+    <h1>Dylan Leong</h1>
+</header>
 
-    <!-- Projects/Experiences Section -->
-    <section id="projects" class="projects">
-        <div class="container">
-            <h2 class="section-title">Projects</h2>
-            <p class="section-subtitle">A showcase of my recent work and research projects</p>
-            
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="media/Simon.PNG" alt="Whole-body Reinforcement Learning on a Wheeled Quadruped">
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Whole-body Reinforcement Learning on a Wheeled Quadruped</h3>
-                        <h4 class="project-heading">Problem & Objective</h4>
-                        <p class="project-description">
-                            Mobile robots operating outdoors must maintain stability under terrain uncertainty and slip. This project develops a whole-body reinforcement learning policy for a wheeled quadruped that coordinates wheel and leg dynamics to improve stability across varying terrain conditions.
-                        </p>
-                        <h4 class="project-heading">Approach</h4>
-                        <p class="project-description">
-                            I built simulation environments in Isaac Sim and MuJoCo and trained a PPO policy with reward shaping focused on speed, stability, and slip reduction. The work emphasized understanding sim-to-real transfer challenges such as friction mismatch and wheel–ground interaction.
-                        </p>
-                        <h4 class="project-heading">Results & Evaluation</h4>
-                        <p class="project-description">
-                            The policy achieved stable locomotion in simulation but degraded in real-world trials due to unmodeled friction losses and terrain irregularities. A systematic failure analysis identified simulation fidelity limits and informed future friction-aware modeling strategies.
-                        </p>
-                        <p class="project-description">
-                            <strong>My role:</strong> simulation design, reward tuning, policy training, sim-to-real failure analysis
-                        </p>
-                        <div class="project-tags">
-                        </div>
-                    </div>
-                </div>
+<div class="bio">
+    <img src="media/profile.jpg" alt="Dylan Leong headshot" class="bio-photo">
+    <p>
+        <span class="bio-name">Dylan Leong</span>
+        Title <br>
+        Department <br>
+        <a href="#">Institution</a>
+    </p>
+</div>
 
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="media/Spot.png" alt="LiDAR-based Dynamic Object Detection with a Hybrid Geometric-Learning Approach">
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">LiDAR-based Dynamic Object Detection with a Hybrid Geometric-Learning Approach</h3>
-                        <h4 class="project-heading">Problem & Objective</h4>
-                        <p class="project-description">
-                            Reliable detection of dynamic obstacles is essential for safe navigation around people. This project designs a real-time dynamic object detection pipeline for Boston Dynamics Spot.
-                        </p>
-                        <h4 class="project-heading">Approach</h4>
-                        <p class="project-description">
-                            I implemented a hybrid perception pipeline combining geometric free-space clustering with a lightweight learning-based classifier to identify dynamic objects from LiDAR scans under real-time constraints.
-                        </p>
-                        <h4 class="project-heading">Results & Evaluation</h4>
-                        <p class="project-description">
-                            The system achieved sub-100 ms inference while maintaining high precision across indoor and outdoor datasets. The hybrid design improved robustness compared to purely learning-based methods in cluttered environments.
-                        </p>
-                        <p class="project-description">
-                            <strong>My role:</strong> algorithm design, pipeline implementation, evaluation, real-robot deployment
-                        </p>
-                        <div class="project-tags">
-                        </div>
-                    </div>
-                </div>
+<h3>About Me</h3>
+<p>Bio paragraph.</p>
 
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="media/Cesar.png" alt="Autonomous Navigation and Gas Detection on a Wheeled Robot">
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Autonomous Navigation and Gas Detection on a Wheeled Robot</h3>
-                        <h4 class="project-heading">Problem & Objective</h4>
-                        <p class="project-description">
-                            Autonomous gas monitoring reduces human exposure in hazardous industrial environments. This project developed a rover capable of waypoint navigation and real-time gas sensing.
-                        </p>
-                        <h4 class="project-heading">Approach</h4>
-                        <p class="project-description">
-                            I integrated a FLIR gas sensor, RTK GNSS, depth camera, and onboard compute on an AgileX Scout Mini. I developed a ROS-based navigation and obstacle-avoidance stack and built a GUI for telemetry and map visualization.
-                        </p>
-                        <h4 class="project-heading">Results & Evaluation</h4>
-                        <p class="project-description">
-                            The system demonstrated reliable autonomous traversal and real-time gas data visualization in outdoor environments. The interface improved operator situational awareness during deployment.
-                        </p>
-                        <p class="project-description">
-                            <strong>My role:</strong> hardware integration, autonomy software development, visualization design
-                        </p>
-                        <div class="project-tags">
-                        </div>
-                    </div>
-                </div>
+<ul class="link-list">
+    <li><a href="https://www.linkedin.com/in/dylan-k-leong">LinkedIn</a></li>
+    <li><a href="mailto:dylanleo@andrew.cmu.edu">Email</a></li>
+</ul>
 
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="media/Patrick.jpg" alt="SLAM with KISS-ICP on a Rover Robot">
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">SLAM with KISS-ICP on a Rover Robot</h3>
-                        <h4 class="project-heading">Problem & Objective</h4>
-                        <p class="project-description">
-                            Accurate and efficient localization is critical for mobile robots operating in unknown or cluttered environments. This project applied LiDAR-based SLAM to enable reliable autonomous navigation on a rover platform under varying environmental conditions.
-                        </p>
-                        <h4 class="project-heading">Approach</h4>
-                        <p class="project-description">
-                            I implemented KISS-ICP as a LiDAR odometry pipeline within a ROS architecture deployed on a Rover Robotics platform. To improve navigation performance near obstacles, I experimented with adaptive speed control strategies that adjusted rover velocity based on local point cloud density along a predefined path.
-                        </p>
-                        <h4 class="project-heading">Results & Evaluation</h4>
-                        <p class="project-description">
-                            The system achieved robust odometry and high-quality mapping across multiple environments while maintaining real-time performance. Adaptive speed control improved exploration efficiency near dense obstacles without degrading map accuracy or localization stability.
-                        </p>
-                        <p class="project-description">
-                            <strong>My role:</strong> ROS integration, LiDAR odometry implementation, adaptive speed control experimentation, system evaluation
-                        </p>
-                        <div class="project-tags">
-                        </div>
-                    </div>
-                </div>
+<h3>Recent News</h3>
+<div class="news-box" role="region" aria-label="Recent news" tabindex="0">
+    <ul class="news-list">
+        <li><strong>Month Year:</strong> News item.</li>
+    </ul>
+</div>
 
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="media/Biopsy_Device.png" alt="Aspiration-assisted End-cut Coaxial Needle Biopsy Device">
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Aspiration-assisted End-cut Coaxial Needle Biopsy Device</h3>
-                        <h4 class="project-heading">Problem & Objective</h4>
-                        <p class="project-description">
-                            Improving biopsy sample yield can increase diagnostic accuracy for prostate cancer. This project evaluated an aspiration-assisted coaxial biopsy needle against commercial devices.
-                        </p>
-                        <h4 class="project-heading">Approach</h4>
-                        <p class="project-description">
-                            I designed and executed tissue-phantom experiments and analyzed force–stiffness data using encoder and strain-gauge measurements as part of an independent honors thesis.
-                        </p>
-                        <h4 class="project-heading">Results & Evaluation</h4>
-                        <p class="project-description">
-                            The prototype produced biopsy samples 102% heavier than two clinical devices, with strong force–stiffness correlations (R² = 0.96 encoder, 0.94 strain gauge), demonstrating improved and consistent tissue acquisition.
-                        </p>
-                        <p class="project-description">
-                            <strong>My role:</strong> experimental design, data collection, analysis, thesis writing
-                        </p>
-                        <div class="project-tags">
-                        </div>
-                    </div>
-                </div>
+<h3>Projects</h3>
+<ul>
+    <li><a href="#">Project</a></li>
+</ul>
 
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="media/demo.png" alt="Soccer-Inspired Demo Program Competition">
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Soccer-Inspired Demo Program Competition</h3>
-                        <h4 class="project-heading">Problem & Objective</h4>
-                        <p class="project-description">
-                            This project explores how low-level graphics programming can be used to create engaging, real-time visual experiences. The objective was to design and implement an original 2D animated demo that combines visuals, timing, and audio into a cohesive narrative.
-                        </p>
-                        <h4 class="project-heading">Approach</h4>
-                        <p class="project-description">
-                            I developed a soccer-inspired 2D pixel-art animation in C++ using custom OpenGL libraries. The demo choreographs a timed sequence in which a player advances the ball, interacts with an opponent, and scores a goal, synchronized with sound effects and scene transitions. The implementation required manual control of rendering, animation timing, and audio playback.
-                        </p>
-                        <h4 class="project-heading">Results & Evaluation</h4>
-                        <p class="project-description">
-                            The program executed smoothly and delivered a complete animated sequence with coordinated visuals and sound. Among all student submissions, the demo was awarded 1st place, recognizing both technical execution and creative design.
-                        </p>
-                        <p class="project-description">
-                            <strong>My role:</strong> end-to-end design and implementation, including graphics programming, animation sequencing, audio integration
-                        </p>
-                        <div class="project-tags">
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <p>&copy; 2025 Dylan Leong. All rights reserved.</p>
-                <div class="social-links">
-                    <a href="https://www.linkedin.com/in/dylan-k-leong" class="social-link" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                    <a href="mailto:dylanleo@andrew.cmu.edu" class="social-link">Email</a>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <script src="script.js"></script>
 </body>
 </html>
