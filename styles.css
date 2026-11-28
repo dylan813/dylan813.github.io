@@ -25,13 +25,17 @@
 }
 
 body {
-    max-width: 42rem;
-    margin: 0 auto;
-    padding: 20px 16px;
+    margin: 0;
     background: var(--bg);
     color: var(--text);
     line-height: 1.6;
     font-size: clamp(16px, 2.2vw, 18px);
+}
+
+main {
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: 20px 16px;
 }
 
 h1, h2, h3, h4 {
@@ -79,6 +83,143 @@ img {
     white-space: nowrap;
 }
 
+/* Sidebar: icon-only bar pinned to the top on mobile, left column from 700px.
+   Icons are 34 px pixel art, shown at 1x or 2x to keep pixels sharp,
+   except on hover: sized so icon and label fill a square link.
+   Labels are visual only; screen readers get each link's name from its icon's alt text. */
+:root {
+    --icon-small: 34px;
+    --icon-hover: 42px;
+    --icon-large: 68px;
+    --sidebar-pad: 10px;
+    --sidebar-border: 1px;
+    --sidebar-link: 60px;       /* side of the square link on hover */
+    --sidebar-collapsed: calc(var(--icon-small) + 2 * var(--sidebar-pad) + var(--sidebar-border));
+    --sidebar-hover: calc(var(--sidebar-link) + 2 * var(--sidebar-pad) + var(--sidebar-border));
+    --sidebar-expanded: 6rem;
+}
+
+.sidebar {
+    position: sticky;
+    top: 0;
+    padding: 6px 16px;
+    background: var(--soft-terracotta);
+    border-bottom: 1px solid var(--border);
+}
+
+.sidebar ul {
+    display: flex;
+    gap: 16px;
+    padding: 0;
+    list-style: none;
+}
+
+.sidebar li {
+    margin: 0;
+}
+
+.sidebar a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+    border-bottom: 0;
+}
+
+/* Box instead of underline. Outline keeps the layout from shifting. */
+.sidebar a:hover,
+.sidebar a:focus-visible {
+    outline: 1px solid var(--border);
+    outline-offset: 4px;
+}
+
+.sidebar a[aria-current="page"] {
+    font-weight: 700;
+}
+
+.sidebar-icon {
+    width: var(--icon-small);
+    image-rendering: pixelated;
+}
+
+.sidebar-label {
+    display: none;
+}
+
+@media (min-width: 700px) {
+    body {
+        padding-left: var(--sidebar-expanded);
+    }
+
+    .sidebar-icon {
+        width: var(--icon-large);
+    }
+
+    .sidebar-label {
+        display: block;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: var(--sidebar-expanded);
+        overflow: hidden;
+        padding: 20px var(--sidebar-pad);
+        border-bottom: 0;
+        border-right: var(--sidebar-border) solid var(--border);
+    }
+
+    .sidebar ul {
+        flex-direction: column;
+    }
+}
+
+/* Mouse users: small icons only; hovering expands the sidebar over the page */
+@media (min-width: 700px) and (hover: hover) {
+    body {
+        padding-left: var(--sidebar-collapsed);
+    }
+
+    .sidebar {
+        width: var(--sidebar-collapsed);
+        transition: width .2s;
+    }
+
+    .sidebar-icon {
+        width: var(--icon-small);
+        transition: width .2s;
+    }
+
+    /* Square links, so the hover box is square */
+    .sidebar a {
+        aspect-ratio: 1;
+        justify-content: center;
+        gap: 2px;
+    }
+
+    .sidebar-label {
+        font-size: .75em;
+        line-height: 1.1;
+    }
+
+    .sidebar:hover,
+    .sidebar:focus-within {
+        width: var(--sidebar-hover);
+    }
+
+    .sidebar:hover .sidebar-icon,
+    .sidebar:focus-within .sidebar-icon {
+        width: var(--icon-hover);
+    }
+
+    .sidebar:not(:hover, :focus-within) .sidebar-label {
+        display: none;
+    }
+}
+
 /* Bio: photo stacked above details on mobile, side by side from 700px */
 .bio {
     display: flex;
@@ -121,22 +262,21 @@ img {
     margin-bottom: .5rem;
 }
 
-/* News: fixed-height box that scrolls */
-.news-box {
-    max-height: 12rem;
-    overflow: auto;
-    margin: 16px 0 24px;
-    padding: 10px;
+/* Projects: one article per project, image under the title */
+.project {
+    margin: 2rem 0 3rem;
+}
+
+.project h2 {
+    margin-bottom: .75rem;
+}
+
+.project h3 {
+    margin-top: 1.25rem;
+}
+
+/* Photos are mostly portrait; cap height so text stays near its title */
+.project img {
+    max-height: 20rem;
     border: 1px solid var(--border);
-}
-
-.news-list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.news-list li {
-    margin-bottom: 10px;
-    line-height: 1.45;
 }
