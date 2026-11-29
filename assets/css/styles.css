@@ -312,10 +312,13 @@ img {
 
 .link-list a:hover,
 .link-list a:focus-visible,
+.link-list a:active,
 .copy-email:hover,
-.copy-email:focus-visible {
+.copy-email:focus-visible,
+.copy-email:active {
     outline: 0;
     font-weight: 700;
+    color: var(--red-clay);
 }
 
 .link-list li::before {
