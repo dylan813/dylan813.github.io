@@ -218,17 +218,20 @@ img {
         line-height: 1.1;
     }
 
+    /* Open: hovered, focused, or kept open from the previous page (see sidebar.js) */
     .sidebar:hover,
-    .sidebar:focus-within {
+    .sidebar:focus-within,
+    :root[data-sidebar="open"] .sidebar {
         width: var(--sidebar-hover);
     }
 
     .sidebar:hover .sidebar-icon,
-    .sidebar:focus-within .sidebar-icon {
+    .sidebar:focus-within .sidebar-icon,
+    :root[data-sidebar="open"] .sidebar-icon {
         width: var(--icon-hover);
     }
 
-    .sidebar:not(:hover, :focus-within) .sidebar-label {
+    :root:not([data-sidebar="open"]) .sidebar:not(:hover, :focus-within) .sidebar-label {
         display: none;
     }
 }
