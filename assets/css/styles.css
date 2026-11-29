@@ -7,6 +7,7 @@
     --dark-oak:         #795548;
     --deep-earth:       #40352F;
     --moss-green:       #747D59;
+    --deep-moss:        #535A40;
     --ochre:            #B99B65;
     --red-clay:         #945E4D;
 }
@@ -18,6 +19,12 @@
     --muted: var(--dark-oak);
     --underline: var(--soft-terracotta);
     --border: var(--deep-earth);
+}
+
+/* Type sizes shared across pages */
+:root {
+    --title-size: clamp(1.5rem, 5.5vw, 1.9rem);    /* home name, page titles */
+    --detail-size: .9em;                           /* bio, links, publications */
 }
 
 * {
@@ -247,7 +254,7 @@ img {
 
 .bio-description,
 .bio-text .link-list {
-    font-size: .9em;
+    font-size: var(--detail-size);
 }
 
 .bio-photo {
@@ -261,7 +268,7 @@ img {
     display: block;
     margin: 0 0 .25rem;
     font-weight: 700;
-    font-size: clamp(1.5rem, 5.5vw, 1.9rem);
+    font-size: var(--title-size);
     line-height: 1.2;
 }
 
@@ -316,6 +323,38 @@ img {
     width: 1.2em;
     aspect-ratio: 1;
     background: url("../blocks/block-brick.png") center / contain no-repeat;
+}
+
+.page-title {
+    font-size: var(--title-size);
+}
+
+/* Research: one list item per publication */
+.publications {
+    font-size: var(--detail-size);
+}
+
+/* Authors, venue, and links: smaller than the publication title */
+.publication-details {
+    font-size: .85em;
+}
+
+/* Own name in author lists */
+.author-self {
+    color: var(--deep-moss);
+}
+
+/* Links in a row, wrapping on narrow screens */
+.publications .link-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5em;
+    margin-top: .5rem;
+}
+
+/* PDF links use the bookshelf block as their bullet */
+.link-list .pdf::before {
+    background-image: url("../blocks/block-bookshelf.png");
 }
 
 /* Projects: one article per project, image under the title */
