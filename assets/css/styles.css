@@ -147,6 +147,12 @@ img {
     display: none;
 }
 
+/* Home icon: sidebar.js sets data-time-of-day on <html>. Day is the default without JS. */
+:root:not([data-time-of-day="night"]) .home-night,
+:root[data-time-of-day="night"] .home-day {
+    display: none;
+}
+
 @media (min-width: 700px) {
     body {
         padding-left: var(--sidebar-expanded);
