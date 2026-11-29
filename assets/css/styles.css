@@ -309,7 +309,7 @@ img {
     content: "";
     width: 1.2em;
     aspect-ratio: 1;
-    background: url("assets/block-brick.png") center / contain no-repeat;
+    background: url("../blocks/block-brick.png") center / contain no-repeat;
 }
 
 /* Projects: one article per project, image under the title */

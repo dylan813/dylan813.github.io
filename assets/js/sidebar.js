@@ -6,5 +6,5 @@ const hour = new Date().getHours();
 const isDay = hour >= DAY_START_HOUR && hour < DAY_END_HOUR;
 
 document.querySelector(".home-icon").src = isDay
-    ? "assets/block-living-room-day.png"
-    : "assets/block-living-room-night.png";
+    ? "assets/blocks/block-living-room-day.png"
+    : "assets/blocks/block-living-room-night.png";
