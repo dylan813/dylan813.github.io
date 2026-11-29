@@ -255,9 +255,12 @@ img {
     text-align: justify;
 }
 
-.bio-description,
-.bio-text .link-list {
+.bio-description {
     font-size: var(--detail-size);
+}
+
+.bio-text .link-list {
+    font-size: .8em;
 }
 
 .bio-photo {
