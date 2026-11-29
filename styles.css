@@ -220,17 +220,28 @@ img {
     }
 }
 
-/* Bio: photo stacked above details on mobile, side by side from 700px */
+/* Bio: photo stacked above details on mobile, side by side from 700px.
+   flex-start keeps the photo square when the text column is taller. */
 .bio {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     gap: 14px;
     margin-bottom: 1rem;
 }
 
-.bio p {
+.bio-text {
     flex: 1;
-    margin: 0;
+}
+
+.bio-text p {
+    margin: 0 0 1rem;
+    text-align: justify;
+}
+
+.bio-description,
+.bio-text .link-list {
+    font-size: .9em;
 }
 
 .bio-photo {
@@ -242,9 +253,10 @@ img {
 
 .bio-name {
     display: block;
-    margin: 0 0 .1rem;
+    margin: 0 0 .25rem;
     font-weight: 700;
-    font-size: clamp(1.2rem, 4.5vw, 1.4rem);
+    font-size: clamp(1.5rem, 5.5vw, 1.9rem);
+    line-height: 1.2;
 }
 
 @media (min-width: 700px) {
@@ -258,8 +270,46 @@ img {
     }
 }
 
+/* Link list: brick block as the bullet */
+.link-list {
+    padding-left: 0;
+    list-style: none;
+}
+
 .link-list li {
+    display: flex;
+    align-items: center;
+    gap: .5em;
     margin-bottom: .5rem;
+}
+
+/* Link-list entries (links and the copy-email button): plain text, bold on hover */
+.link-list a,
+.copy-email {
+    padding: 0;
+    border: 0;
+}
+
+.copy-email {
+    font: inherit;
+    color: var(--text);
+    background: none;
+    cursor: pointer;
+}
+
+.link-list a:hover,
+.link-list a:focus-visible,
+.copy-email:hover,
+.copy-email:focus-visible {
+    outline: 0;
+    font-weight: 700;
+}
+
+.link-list li::before {
+    content: "";
+    width: 1.2em;
+    aspect-ratio: 1;
+    background: url("assets/block-brick.png") center / contain no-repeat;
 }
 
 /* Projects: one article per project, image under the title */
