@@ -260,6 +260,7 @@ img {
 }
 
 .bio-text .link-list {
+    justify-content: center;
     font-size: .8em;
 }
 
@@ -354,6 +355,7 @@ img {
 }
 
 /* Links in a row, wrapping on narrow screens */
+.bio-text .link-list,
 .publications .link-list {
     display: flex;
     flex-wrap: wrap;
@@ -364,6 +366,21 @@ img {
 /* PDF links use the bookshelf block as their bullet */
 .link-list .pdf::before {
     background-image: url("../blocks/block-bookshelf.png");
+}
+
+/* GitHub link uses Ampharos as its bullet */
+.link-list .github::before {
+    background-image: url("../blocks/ampharos.png");
+}
+
+/* Email uses the envelope as its bullet */
+.link-list .email::before {
+    background-image: url("../blocks/envelope.png");
+}
+
+/* LinkedIn uses its logo as its bullet */
+.link-list .linkedin::before {
+    background-image: url("../blocks/linkedin.png");
 }
 
 /* Projects: one article per project, image under the title */
