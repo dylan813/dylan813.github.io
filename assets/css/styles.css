@@ -264,7 +264,9 @@ img {
     font-size: .8em;
 }
 
+/* Centered when stacked above the text */
 .bio-photo {
+    align-self: center;
     width: 340px;
     aspect-ratio: 1 / 1;
     object-fit: cover;
@@ -286,6 +288,7 @@ img {
     }
 
     .bio-photo {
+        align-self: flex-start;
         width: 290px;
     }
 }
