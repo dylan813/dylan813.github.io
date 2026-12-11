@@ -306,14 +306,16 @@ img {
     margin-bottom: .5rem;
 }
 
-/* Link-list entries (links and the copy-email button): plain text, bold on hover */
+/* Link-list entries (links and the copy-email and media buttons): plain text, bold on hover */
 .link-list a,
-.copy-email {
+.copy-email,
+.media-toggle {
     padding: 0;
     border: 0;
 }
 
-.copy-email {
+.copy-email,
+.media-toggle {
     font: inherit;
     color: var(--text);
     background: none;
@@ -325,7 +327,10 @@ img {
 .link-list a:active,
 .copy-email:hover,
 .copy-email:focus-visible,
-.copy-email:active {
+.copy-email:active,
+.media-toggle:hover,
+.media-toggle:focus-visible,
+.media-toggle[aria-expanded="true"] {
     outline: 0;
     font-weight: 700;
     color: var(--red-clay);
@@ -369,6 +374,44 @@ img {
 /* PDF links use the bookshelf block as their bullet */
 .link-list .pdf::before {
     background-image: url("../blocks/block-bookshelf.png");
+}
+
+/* Media links use the film block as their bullet */
+.link-list .media::before {
+    background-image: url("../blocks/block-film.png");
+}
+
+/* Media dropdown: a dark strip holding a row of frames that scrolls sideways without a scroll bar.
+   The strip's padding sits outside the scrolling row, so the dark edge stays on all four sides while
+   the frames scroll, and any sub-pixel gap at the row's edge at odd zoom levels shows dark, not the page. */
+.film-strip {
+    padding: .5rem;
+    background: var(--deep-earth);
+    outline: 1.5px solid black;         /* like the profile photo's border; black is a palette exception
+                                           approved by the site owner for this border only */
+}
+
+/* Frames share a height; each takes its width from its media's aspect ratio (width/height attributes),
+   so nothing is cropped. */
+.film-strip-frames {
+    --frame-height: 10rem;
+
+    display: flex;
+    gap: .5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.film-strip-frames::-webkit-scrollbar {
+    display: none;                      /* Safari ignores scrollbar-width */
+}
+
+.film-strip-frames > * {
+    flex: none;
+    width: auto;
+    max-width: none;
+    height: var(--frame-height);
+    border: 1px solid var(--bg);        /* light, to show on the dark strip */
 }
 
 /* GitHub link uses Ampharos as its bullet */
