@@ -5,7 +5,7 @@
 // Videos in a strip play only while at least PLAY_VISIBLE of each is on screen, counting both page and
 // strip scrolling. A closed strip counts as not visible, so its videos pause.
 const LINE_PX = 16;                                     // pixels per wheel line, for browsers that report lines
-const PLAY_VISIBLE = 7 / 8;
+const PLAY_VISIBLE = 1 / 8;
 const MOUSE_DEVICE = window.matchMedia("(hover: hover) and (pointer: fine)");
 
 // Pixels per wheel delta unit, by WheelEvent.deltaMode
