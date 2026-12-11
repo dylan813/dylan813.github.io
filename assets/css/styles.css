@@ -400,6 +400,8 @@ img {
     gap: .5rem;
     overflow-x: auto;
     scrollbar-width: none;
+    padding-right: 1px;                 /* browsers round the scroll range down to a whole pixel, which could
+                                           leave the last frame's right border just out of reach */
 }
 
 .film-strip-frames::-webkit-scrollbar {
@@ -414,11 +416,20 @@ img {
     border: 1px solid var(--bg);        /* light, to show on the dark strip */
 }
 
-/* Browsers draw a video's picture on its own layer, rounded to device pixels apart from its border, so at
-   some zoom levels the picture stopped a pixel short of the border or ran a pixel past it. will-change puts
-   the border on that layer too, so both round together. Check with testing/check_frames.py. */
-.film-strip-frames > video {
-    will-change: transform;
+/* Videos sit in a .frame span that draws the border, like images get theirs. Browsers draw a video's picture
+   on its own layer, rounded to device pixels apart from any border on the video itself, so at some zoom
+   levels the picture stopped a pixel short of that border or ran a pixel past it. Here the video reaches
+   1px past the frame's opening on every side and the frame trims the excess, so the picture always meets
+   the border. Check with testing/check_frames.py. */
+.film-strip-frames .frame {
+    overflow: hidden;
+}
+
+.film-strip-frames .frame video {
+    display: block;
+    width: auto;                        /* from the height and the video's shape, not its width attribute */
+    height: var(--frame-height);        /* the frame's opening is 2px shorter (its border), so 1px past each edge */
+    margin: -1px;
 }
 
 /* GitHub link uses Ampharos as its bullet */
