@@ -21,14 +21,31 @@
     --border: var(--deep-earth);
 }
 
-/* Type sizes shared across pages */
+/* Type sizes shared across pages. Text and titles grow with screen width, from phone to desktop size. */
 :root {
-    --title-size: clamp(1.5rem, 5.5vw, 1.9rem);    /* home name, page titles */
-    --detail-size: .9em;                           /* bio, links, publications, projects */
+    --text-phone: 16px;
+    --title-phone: 1.5rem;
+    --text-size: clamp(var(--text-phone), 2.2vw, 18px);
+    --title-size: clamp(var(--title-phone), 5.5vw, 1.9rem);    /* home name, page titles */
+    --detail-size: .9em;                                       /* bio, links, publications, projects */
+}
+
+/* Short screens (phones in landscape, see Sidebar) keep the upright phone size */
+@media (height < 500px) {
+    :root {
+        --text-size: var(--text-phone);
+        --title-size: var(--title-phone);
+    }
 }
 
 * {
     box-sizing: border-box;
+}
+
+/* Stop mobile Safari enlarging text when the phone is rotated to landscape */
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
 }
 
 body {
@@ -36,7 +53,7 @@ body {
     background: var(--bg);
     color: var(--text);
     line-height: 1.6;
-    font-size: clamp(16px, 2.2vw, 18px);
+    font-size: var(--text-size);
 }
 
 main {
@@ -90,7 +107,8 @@ img {
     white-space: nowrap;
 }
 
-/* Sidebar: icon-only bar pinned to the top on mobile, left column from 700px.
+/* Sidebar: icon-only bar pinned to the top on mobile, left column from 700px wide and 500px tall.
+   The height minimum keeps phones in landscape (under 500px tall) on the mobile layout.
    Icons are 34 px pixel art, shown at 1x or 2x to keep pixels sharp,
    except on hover: sized so icon and label fill a square link.
    Labels are visual only; screen readers get each link's name from its icon's alt text. */
@@ -160,7 +178,7 @@ img {
     display: none;
 }
 
-@media (min-width: 700px) {
+@media (min-width: 700px) and (min-height: 500px) {
     body {
         padding-left: var(--sidebar-expanded);
     }
@@ -191,7 +209,7 @@ img {
 }
 
 /* Mouse users: small icons only; hovering expands the sidebar over the page */
-@media (min-width: 700px) and (hover: hover) {
+@media (min-width: 700px) and (min-height: 500px) and (hover: hover) {
     body {
         padding-left: var(--sidebar-collapsed);
     }
@@ -236,7 +254,7 @@ img {
     }
 }
 
-/* Bio: photo stacked above details on mobile, side by side from 700px.
+/* Bio: photo stacked above details on mobile, side by side from 700px wide and 500px tall (see Sidebar).
    flex-start keeps the photo square when the text column is taller. */
 .bio {
     display: flex;
@@ -281,7 +299,7 @@ img {
     line-height: 1.2;
 }
 
-@media (min-width: 700px) {
+@media (min-width: 700px) and (min-height: 500px) {
     .bio {
         flex-direction: row;
         gap: 20px;
