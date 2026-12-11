@@ -24,7 +24,7 @@
 /* Type sizes shared across pages */
 :root {
     --title-size: clamp(1.5rem, 5.5vw, 1.9rem);    /* home name, page titles */
-    --detail-size: .9em;                           /* bio, links, publications */
+    --detail-size: .9em;                           /* bio, links, publications, projects */
 }
 
 * {
@@ -429,7 +429,12 @@ img {
     background-image: url("../blocks/linkedin.png");
 }
 
-/* Projects: one article per project, image under the title */
+/* Projects: same text size as the publications list */
+.projects {
+    font-size: var(--detail-size);
+}
+
+/* One article per project, image under the title */
 .project {
     margin: 2rem 0 3rem;
 }
