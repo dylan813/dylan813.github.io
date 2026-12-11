@@ -406,12 +406,16 @@ img {
     display: none;                      /* Safari ignores scrollbar-width */
 }
 
+/* The frame line is an outline drawn over the media's edge, not a border around it: browsers round a video's
+   picture to device pixels apart from its border, so at some zoom levels a 1-pixel gap opened between them.
+   Check with testing/check_frames.py. */
 .film-strip-frames > * {
     flex: none;
     width: auto;
     max-width: none;
     height: var(--frame-height);
-    border: 1px solid var(--bg);        /* light, to show on the dark strip */
+    outline: 1px solid var(--bg);       /* light, to show on the dark strip */
+    outline-offset: -1px;
 }
 
 /* GitHub link uses Ampharos as its bullet */
