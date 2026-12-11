@@ -450,6 +450,10 @@ img {
    the border. Check with testing/check_frames.py. */
 .film-strip-frames .frame {
     overflow: hidden;
+    background: url("../blocks/loading.png") center no-repeat;      /* hourglass, shown until the video's first
+                                                                       frame covers it; sized for the frame
+                                                                       (testing/loading.py) */
+    image-rendering: pixelated;                                     /* keeps the hourglass sharp on 2x, 3x screens */
 }
 
 .film-strip-frames .frame video {
