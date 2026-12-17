@@ -431,6 +431,16 @@ img {
                                            leave the last frame's right border just out of reach */
 }
 
+/* Centered strip: frames sit in the middle instead of at the left. Auto margins, unlike justify-content: center,
+   never push frames out of reach past the left edge when the row is wider than the strip. */
+.film-strip-centered .film-strip-frames > :first-child {
+    margin-left: auto;
+}
+
+.film-strip-centered .film-strip-frames > :last-child {
+    margin-right: auto;
+}
+
 .film-strip-frames::-webkit-scrollbar {
     display: none;                      /* Safari ignores scrollbar-width */
 }
@@ -449,6 +459,7 @@ img {
    1px past the frame's opening on every side and the frame trims the excess, so the picture always meets
    the border. Check with testing/check_frames.py. */
 .film-strip-frames .frame {
+    position: relative;                 /* holds the sound button */
     overflow: hidden;
     background: url("../blocks/loading.png") center no-repeat;      /* hourglass, shown until the video's first
                                                                        frame covers it; sized for the frame
@@ -461,6 +472,33 @@ img {
     width: auto;                        /* from the height and the video's shape, not its width attribute */
     height: var(--frame-height);        /* the frame's opening is 2px shorter (its border), so 1px past each edge */
     margin: -1px;
+}
+
+/* Sound button: top right of a video with audio. Semi-transparent so the video shows through; solid on hover
+   and focus. The speaker icons (testing/sound.py) show at their natural size to keep pixels sharp. */
+.sound-toggle {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 22px;                        /* 18 x 14 icon plus 2px padding */
+    height: 18px;
+    padding: 0;
+    border: 0;
+    background: url("../blocks/sound-off.png") center no-repeat var(--deep-earth);
+    image-rendering: pixelated;
+    opacity: .6;
+    cursor: pointer;
+}
+
+.sound-toggle[aria-pressed="true"] {
+    background-image: url("../blocks/sound-on.png");
+}
+
+.sound-toggle:hover,
+.sound-toggle:focus-visible {
+    opacity: 1;
+    outline: 1px solid var(--light-sandstone);
+    outline-offset: -1px;
 }
 
 /* GitHub link uses Ampharos as its bullet */

@@ -16,9 +16,10 @@ for (const button of document.querySelectorAll(".media-toggle")) {
         strip.hidden = open;
 
         if (open) {
-            for (const video of videos) {               // closed: rewind out of sight
+            for (const video of videos) {               // closed: rewind and mute out of sight
                 video.pause();
                 video.currentTime = 0;
+                video.muted = true;
             }
             return;
         }
